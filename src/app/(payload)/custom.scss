@@ -1,0 +1,68 @@
+/* Auctus look for the admin: brand font, orange accent, logo. Payload's own styles sit in a
+   lower CSS layer, so these plain rules win without !important. */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap');
+
+:root {
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --auctus-orange: #ff4c00;
+  --auctus-orange-hover: #e04300;
+  --accessibility-outline: 2px solid var(--auctus-orange);
+}
+
+/* Primary actions (Publish, Create new, Login) in Auctus orange. Dark text keeps contrast on orange. */
+.btn--style-primary:not(.btn--disabled) {
+  --bg-color: var(--auctus-orange);
+  --hover-bg: var(--auctus-orange-hover);
+  --color: #000509;
+  --hover-color: #000509;
+}
+
+/* Links in body text and the active menu item */
+.rich-text a,
+.field-description a {
+  color: var(--auctus-orange);
+}
+.nav__link-indicator {
+  background: var(--auctus-orange);
+}
+
+/* "Create new" buttons next to list titles */
+.list-create-new-doc__create-new-button.btn--style-pill {
+  --bg-color: var(--auctus-orange);
+  --hover-bg: var(--auctus-orange-hover);
+  --color: #000509;
+  --hover-color: #000509;
+}
+
+/* Logo: show the navy wordmark on light, the white one on dark */
+.auctus-logo {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.auctus-logo img {
+  height: 48px;
+  width: auto;
+}
+.auctus-logo__caption {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--theme-elevation-500);
+  padding-bottom: 4px;
+}
+.auctus-logo__light-text {
+  display: none;
+}
+html[data-theme='dark'] .auctus-logo__dark-text {
+  display: none;
+}
+html[data-theme='dark'] .auctus-logo__light-text {
+  display: block;
+}
+
+.auctus-icon {
+  height: 28px;
+  width: 28px;
+  object-fit: contain;
+}
