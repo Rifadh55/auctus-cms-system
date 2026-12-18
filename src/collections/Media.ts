@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 import { contentEditors } from '../access'
 import { MEDIA_DIR } from '../mediaDir'
-import { scheduleSiteSync } from '../site/syncContent'
+import { invalidateSiteContent } from '../site/siteContent'
 
 
 export const Media: CollectionConfig = {
@@ -15,8 +15,9 @@ export const Media: CollectionConfig = {
     delete: contentEditors,
   },
   hooks: {
-    // A new focal point or alt text must reach the site too.
-    afterChange: [({ req, operation }) => operation === 'update' && scheduleSiteSync(req.payload)],
+    // A new focal point, alt text or a deleted image must reach the site too.
+    afterChange: [({ operation }) => operation === 'update' && invalidateSiteContent()],
+    afterDelete: [() => invalidateSiteContent()],
   },
   fields: [
     {

@@ -15,6 +15,7 @@ import { Leads } from './collections/Leads'
 import { Media } from './collections/Media'
 import { Users } from './collections/Users'
 import { contactEndpoint } from './endpoints/contact'
+import { siteContentEndpoint, sitePreviewEndpoint } from './endpoints/siteContent'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -35,6 +36,21 @@ export default buildConfig({
         Logo: '/components/admin/Brand#Logo',
         Icon: '/components/admin/Brand#Icon',
       },
+      beforeLogin: ['/components/admin/LoginPanel#LoginPanel'],
+      beforeNavLinks: ['/components/admin/NavHome#NavHome'],
+      views: {
+        dashboard: { Component: '/components/admin/Dashboard#Dashboard' },
+      },
+    },
+    // Live Preview: the real website page in a panel next to the editor, updated while typing.
+    livePreview: {
+      collections: ['posts', 'case-studies'],
+      url: ({ data, collectionConfig }) =>
+        `${siteUrl}/${collectionConfig?.slug === 'posts' ? 'journal' : 'archive'}/${data?.slug || 'preview'}?preview=1`,
+      breakpoints: [
+        { name: 'mobile', label: 'HP', width: 390, height: 844 },
+        { name: 'desktop', label: 'Laptop', width: 1440, height: 900 },
+      ],
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -44,7 +60,7 @@ export default buildConfig({
   collections: [CaseStudies, Industries, Posts, Categories, Media, Leads, Users],
   // Checks every minute for articles whose scheduled publish time has passed.
   jobs: { autoRun: [{ cron: '* * * * *', queue: 'default' }] },
-  endpoints: [contactEndpoint],
+  endpoints: [contactEndpoint, siteContentEndpoint, sitePreviewEndpoint],
   // The admin itself (serverUrl) must be listed too, or every save from the admin is rejected.
   cors: [serverUrl, siteUrl],
   csrf: [serverUrl, siteUrl],

@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { contentEditors } from '../access'
-import { scheduleSiteSync } from '../site/syncContent'
+import { invalidateSiteContent } from '../site/siteContent'
 
 export const Industries: CollectionConfig = {
   slug: 'industries',
@@ -14,7 +14,8 @@ export const Industries: CollectionConfig = {
   },
   hooks: {
     // Renaming an industry changes the label on every case study card.
-    afterChange: [({ req }) => scheduleSiteSync(req.payload)],
+    afterChange: [() => invalidateSiteContent()],
+    afterDelete: [() => invalidateSiteContent()],
   },
   fields: [{ name: 'title', label: 'Nama industri', type: 'text', required: true, unique: true }],
 }

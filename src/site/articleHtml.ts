@@ -1,5 +1,6 @@
 import { convertLexicalToHTML, type HTMLConvertersFunction } from '@payloadcms/richtext-lexical/html'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
+import { mediaUrl } from './siteContent'
 import { youtubeId } from './youtube'
 
 const esc = (s: string) =>
@@ -15,11 +16,9 @@ const safeHref = (url: unknown) => {
 type Upload = { filename?: string | null; alt?: string | null; sizes?: Record<string, { filename?: string | null } | undefined> }
 
 /**
- * Turns an article body into HTML for the website.
- * Returns the HTML and the media files it uses, so the caller can copy them next to the site.
+ * Turns an article body into HTML for the website, plus its word count for the reading time.
  */
-export function articleToHtml(content: unknown): { html: string; files: string[]; words: number } {
-  const files: string[] = []
+export function articleToHtml(content: unknown): { html: string; words: number } {
   const linkConverter = ({ node, nodesToHTML }: { node: any; nodesToHTML: any }) => {
     const href = safeHref(node.fields?.url)
     const inner = nodesToHTML({ nodes: node.children }).join('')
@@ -36,8 +35,7 @@ export function articleToHtml(content: unknown): { html: string; files: string[]
       if (!doc || typeof doc !== 'object') return ''
       const file = doc.sizes?.wide?.filename || doc.filename
       if (!file) return ''
-      files.push(file)
-      return `<figure><img src="/cms-media/${esc(file)}" alt="${esc(doc.alt ?? '')}" loading="lazy" /></figure>`
+      return `<figure><img src="${esc(mediaUrl(file))}" alt="${esc(doc.alt ?? '')}" loading="lazy" /></figure>`
     },
     blocks: {
       youtube: ({ node }: { node: any }) => {
@@ -52,5 +50,5 @@ export function articleToHtml(content: unknown): { html: string; files: string[]
   const data = content as SerializedEditorState
   const html = data?.root ? convertLexicalToHTML({ data, converters, disableContainer: true }) : ''
   const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length
-  return { html, files, words }
+  return { html, words }
 }

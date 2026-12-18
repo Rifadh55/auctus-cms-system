@@ -4,11 +4,9 @@ import fs from 'node:fs'
 import { describe, it, beforeAll, expect } from 'vitest'
 import type { Payload, PayloadRequest } from 'payload'
 
-// Runs against a throwaway database and output folder, never the demo data.
+// Runs against a throwaway database, never the demo data.
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'auctus-cms-test-'))
 process.env.DATABASE_URL = `file:${path.join(tmp, 'test.db')}`
-process.env.SITE_CONTENT_DIR = path.join(tmp, 'content')
-process.env.SITE_MEDIA_DIR = path.join(tmp, 'media')
 
 let payload: Payload
 const users: Record<'admin' | 'sales', any> = {} as any
@@ -94,5 +92,55 @@ describe('roles and the contact form', () => {
       statuses.push((await contactEndpoint.handler(req)).status)
     }
     expect(statuses).toEqual([201, 201, 201, 201, 201, 429])
+  })
+
+  it('site content shows published work only, and picks up changes right away', async () => {
+    const { siteContentEndpoint } = await import('@/endpoints/siteContent')
+    const read = async () => (await siteContentEndpoint.handler({ payload, headers: new Headers() } as any)).json()
+
+    const category = await payload.create({ collection: 'categories', data: { title: 'Insights' } })
+    // Straight into the database: the upload step itself is not what this test is about.
+    const cover = await payload.db.create({ collection: 'media', data: { alt: 'cover', filename: 'cover.png' } })
+    const content = {
+      root: {
+        type: 'root', version: 1, format: '', indent: 0, direction: null,
+        children: [{ type: 'paragraph', version: 1, format: '', indent: 0, direction: null, textFormat: 0, textStyle: '',
+          children: [{ type: 'text', version: 1, text: 'Hello', format: 0, detail: 0, mode: 'normal', style: '' }] }],
+      },
+    } as any
+    const base = { category: category.id, cover: cover.id, excerpt: 'x', content }
+    const live = await payload.create({ collection: 'posts', data: { ...base, title: 'Live', _status: 'published' }, draft: false })
+    await payload.create({ collection: 'posts', data: { ...base, title: 'Secret', _status: 'draft' }, draft: true })
+
+    let body = await read()
+    expect(body.posts.map((p: any) => p.title)).toEqual(['Live'])
+    expect(body.posts[0].photo).toMatch(/^https?:\/\/.+\/api\/media\/file\//)
+    expect(JSON.stringify(body)).not.toContain('a@example.com') // no leads
+
+    // A draft edit of a live post stays hidden; publishing it shows up on the next request.
+    await payload.update({ collection: 'posts', id: live.id, data: { title: 'Draft edit' }, draft: true })
+    body = await read()
+    expect(body.posts[0].title).toBe('Live')
+    await payload.update({ collection: 'posts', id: live.id, data: { title: 'Live v2', _status: 'published' }, draft: false })
+    body = await read()
+    expect(body.posts[0].title).toBe('Live v2')
+  })
+
+  it('live preview is for editors only and fills in IDs from the editor', async () => {
+    const { sitePreviewEndpoint } = await import('@/endpoints/siteContent')
+    const call = (user: unknown, body: unknown) =>
+      sitePreviewEndpoint.handler({ payload, user, headers: new Headers(), json: async () => body } as any)
+
+    expect((await call(users.sales, { collection: 'posts', data: {} })).status).toBe(401)
+    expect((await call(users.admin, { collection: 'leads', data: {} })).status).toBe(400)
+
+    const category = await payload.create({ collection: 'categories', data: { title: 'Playbooks' } })
+    const res = await call(users.admin, {
+      collection: 'posts',
+      data: { title: 'Typing <b>now</b>', category: category.id, content: null },
+    })
+    expect(res.status).toBe(200)
+    const { item } = await res.json()
+    expect(item).toMatchObject({ title: 'Typing <b>now</b>', category: 'Playbooks', html: '' })
   })
 })

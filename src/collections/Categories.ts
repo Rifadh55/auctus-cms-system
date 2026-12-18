@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { contentEditors } from '../access'
-import { scheduleSiteSync } from '../site/syncContent'
+import { invalidateSiteContent } from '../site/siteContent'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -14,7 +14,8 @@ export const Categories: CollectionConfig = {
   },
   hooks: {
     // Renaming a category changes the label on every article card.
-    afterChange: [({ req }) => scheduleSiteSync(req.payload)],
+    afterChange: [() => invalidateSiteContent()],
+    afterDelete: [() => invalidateSiteContent()],
   },
   fields: [{ name: 'title', label: 'Nama kategori', type: 'text', required: true, unique: true }],
 }

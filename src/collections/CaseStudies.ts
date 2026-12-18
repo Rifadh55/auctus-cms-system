@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { contentEditors, publishedOrEditor } from '../access'
-import { scheduleSiteSync } from '../site/syncContent'
+import { invalidateSiteContent } from '../site/siteContent'
 import { slugify } from '../site/slugify'
 
 export const CaseStudies: CollectionConfig = {
@@ -20,8 +20,8 @@ export const CaseStudies: CollectionConfig = {
     delete: contentEditors,
   },
   hooks: {
-    afterChange: [({ req }) => scheduleSiteSync(req.payload)],
-    afterDelete: [({ req }) => scheduleSiteSync(req.payload)],
+    afterChange: [() => invalidateSiteContent()],
+    afterDelete: [() => invalidateSiteContent()],
   },
   fields: [
     { name: 'brand', label: 'Nama brand', type: 'text', required: true },

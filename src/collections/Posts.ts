@@ -1,7 +1,7 @@
 import type { Block, CollectionConfig } from 'payload'
 import { BlocksFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { contentEditors, publishedOrEditor } from '../access'
-import { scheduleSiteSync } from '../site/syncContent'
+import { invalidateSiteContent } from '../site/siteContent'
 import { slugify } from '../site/slugify'
 import { YOUTUBE_URL } from '../site/youtube'
 
@@ -52,8 +52,8 @@ export const Posts: CollectionConfig = {
         return data
       },
     ],
-    afterChange: [({ req }) => scheduleSiteSync(req.payload)],
-    afterDelete: [({ req }) => scheduleSiteSync(req.payload)],
+    afterChange: [() => invalidateSiteContent()],
+    afterDelete: [() => invalidateSiteContent()],
   },
   fields: [
     { name: 'title', label: 'Judul', type: 'text', required: true },
