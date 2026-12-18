@@ -5,7 +5,8 @@ import { invalidateSiteContent } from '../site/siteContent'
 export const Industries: CollectionConfig = {
   slug: 'industries',
   labels: { singular: 'Industri', plural: 'Industri' },
-  admin: { useAsTitle: 'title', group: 'Konten' },
+  // No menu entry: industries are picked, added (+) and renamed (pencil) right from the case study form.
+  admin: { useAsTitle: 'title', group: false },
   access: {
     read: () => true,
     create: contentEditors,
