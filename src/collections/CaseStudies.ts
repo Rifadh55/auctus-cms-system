@@ -61,7 +61,7 @@ export const CaseStudies: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       required: true,
-      admin: { description: 'Disarankan 1600 × 1200 px. Atur titik fokus setelah upload.' },
+      admin: { description: 'Foto di kartu Archive, carousel Home, dan halaman detail. Disarankan 1600 × 1200 px. Atur titik fokus setelah upload.' },
     },
     {
       name: 'engines',
@@ -75,6 +75,7 @@ export const CaseStudies: CollectionConfig = {
         { label: 'Official Store', value: 'store' },
         { label: 'C2C Business', value: 'c2c' },
       ],
+      admin: { description: 'Yang dipilih pertama jadi label di pojok kartu carousel Home.' },
     },
     {
       name: 'headline',
@@ -91,7 +92,7 @@ export const CaseStudies: CollectionConfig = {
       minRows: 1,
       maxRows: 4,
       labels: { singular: 'Angka', plural: 'Angka hasil' },
-      admin: { description: 'Minimal 1, maksimal 4. Tampil di kartu Archive.' },
+      admin: { description: 'Tampil di kartu Archive dan carousel Home. Paling pas 3 angka (maksimal 4).' },
       fields: [
         {
           type: 'row',

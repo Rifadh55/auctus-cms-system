@@ -153,6 +153,21 @@ a.nav__link:hover {
 .nav__link-indicator {
   display: none;
 }
+.ac-nav-count {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--auctus-orange);
+  color: var(--auctus-navy);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
 .nav__link-label {
   color: inherit;
 }

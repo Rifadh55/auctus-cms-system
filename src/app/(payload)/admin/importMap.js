@@ -22,7 +22,7 @@ import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93
 import { Icon as Icon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { Logo as Logo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { LoginPanel as LoginPanel_945fdecc58ec40d81e7937a5efee6570 } from '../../../components/admin/LoginPanel'
-import { NavHome as NavHome_87b591596d21f57e5a57f95f7f1d62c4 } from '../../../components/admin/NavHome'
+import { NavTop as NavTop_2f3ae1a0bd4134eac1cc981db244ee40 } from '../../../components/admin/NavTop'
 import { Dashboard as Dashboard_16b88e9b8c48e393fa86591406efd08f } from '../../../components/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
@@ -52,7 +52,7 @@ export const importMap = {
   "/components/admin/Brand#Icon": Icon_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#Logo": Logo_81fda60f3e3709e861f40982a767707d,
   "/components/admin/LoginPanel#LoginPanel": LoginPanel_945fdecc58ec40d81e7937a5efee6570,
-  "/components/admin/NavHome#NavHome": NavHome_87b591596d21f57e5a57f95f7f1d62c4,
+  "/components/admin/NavTop#NavTop": NavTop_2f3ae1a0bd4134eac1cc981db244ee40,
   "/components/admin/Dashboard#Dashboard": Dashboard_16b88e9b8c48e393fa86591406efd08f,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

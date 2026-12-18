@@ -153,16 +153,19 @@ export interface CaseStudy {
   industry: number | Industry;
   year?: string | null;
   /**
-   * Disarankan 1600 × 1200 px. Atur titik fokus setelah upload.
+   * Foto di kartu Archive, carousel Home, dan halaman detail. Disarankan 1600 × 1200 px. Atur titik fokus setelah upload.
    */
   photo: number | Media;
+  /**
+   * Yang dipilih pertama jadi label di pojok kartu carousel Home.
+   */
   engines: ('media' | 'social' | 'store' | 'c2c')[];
   /**
    * Satu kalimat di bawah nama brand.
    */
   headline: string;
   /**
-   * Minimal 1, maksimal 4. Tampil di kartu Archive.
+   * Tampil di kartu Archive dan carousel Home. Paling pas 3 angka (maksimal 4).
    */
   metrics: {
     value: string;

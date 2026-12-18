@@ -7,7 +7,8 @@ export const Leads: CollectionConfig = {
   admin: {
     useAsTitle: 'name',
     defaultColumns: ['name', 'brand', 'email', 'status', 'createdAt'],
-    group: 'Kotak masuk',
+    // Shown at the top of the side menu by components/admin/NavTop.tsx instead of in a group.
+    group: false,
   },
   defaultSort: '-createdAt',
   access: {

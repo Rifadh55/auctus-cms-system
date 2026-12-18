@@ -37,7 +37,7 @@ export default buildConfig({
         Icon: '/components/admin/Brand#Icon',
       },
       beforeLogin: ['/components/admin/LoginPanel#LoginPanel'],
-      beforeNavLinks: ['/components/admin/NavHome#NavHome'],
+      beforeNavLinks: ['/components/admin/NavTop#NavTop'],
       views: {
         dashboard: { Component: '/components/admin/Dashboard#Dashboard' },
       },
