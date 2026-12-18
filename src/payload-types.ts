@@ -142,6 +142,10 @@ export interface UserAuthOperations {
 export interface CaseStudy {
   id: number;
   _order?: string | null;
+  /**
+   * Matikan kalau case study ini cukup ada di halaman Archive saja. Urutan carousel ikut urutan di daftar Our Archive.
+   */
+  onHome?: boolean | null;
   brand: string;
   /**
    * Otomatis dari nama brand. Contoh: /archive/mk-skin
@@ -534,6 +538,7 @@ export interface PayloadMigration {
  */
 export interface CaseStudiesSelect<T extends boolean = true> {
   _order?: T;
+  onHome?: T;
   brand?: T;
   slug?: T;
   industry?: T;

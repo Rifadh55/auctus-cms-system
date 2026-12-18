@@ -21,6 +21,7 @@ export type SiteCase = {
   story: string[]
   photo: string
   focus: string
+  onHome: boolean
 }
 
 export type SitePost = {
@@ -72,6 +73,8 @@ function shapeCase(d: Partial<CaseStudy>): SiteCase {
     photo: photoUrl(photo),
     // Focal point set in the CMS, used as CSS object-position on the site.
     focus: `${photo?.focalX ?? 50}% ${photo?.focalY ?? 50}%`,
+    // Case studies saved before this option existed have no value; they stay on Home.
+    onHome: d.onHome !== false,
   }
 }
 

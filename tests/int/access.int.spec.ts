@@ -1,3 +1,4 @@
+import type { SiteCase } from '@/site/siteContent'
 import os from 'node:os'
 import path from 'node:path'
 import fs from 'node:fs'
@@ -142,5 +143,14 @@ describe('roles and the contact form', () => {
     expect(res.status).toBe(200)
     const { item } = await res.json()
     expect(item).toMatchObject({ title: 'Typing <b>now</b>', category: 'Playbooks', html: '' })
+  })
+
+  it('a case study stays on the Home carousel unless an editor turns it off', async () => {
+    const { shapePreview } = await import('@/site/siteContent')
+    const shape = async (data: object) =>
+      (await shapePreview(payload, 'case-studies', { brand: 'X', ...data })) as SiteCase
+    // Saved before the option existed: no value, so it stays on Home.
+    expect((await shape({})).onHome).toBe(true)
+    expect((await shape({ onHome: false })).onHome).toBe(false)
   })
 })

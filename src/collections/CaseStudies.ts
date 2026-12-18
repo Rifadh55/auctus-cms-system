@@ -9,7 +9,7 @@ export const CaseStudies: CollectionConfig = {
   orderable: true,
   admin: {
     useAsTitle: 'brand',
-    defaultColumns: ['brand', 'engines', 'year', '_status'],
+    defaultColumns: ['brand', 'engines', 'year', 'onHome', '_status'],
     group: 'Konten',
   },
   versions: { drafts: true, maxPerDoc: 50 },
@@ -24,6 +24,16 @@ export const CaseStudies: CollectionConfig = {
     afterDelete: [() => invalidateSiteContent()],
   },
   fields: [
+    {
+      name: 'onHome',
+      label: 'Tampil di carousel Home',
+      type: 'checkbox',
+      defaultValue: true,
+      admin: {
+        position: 'sidebar',
+        description: 'Matikan kalau case study ini cukup ada di halaman Archive saja. Urutan carousel ikut urutan di daftar Our Archive.',
+      },
+    },
     { name: 'brand', label: 'Nama brand', type: 'text', required: true },
     {
       name: 'slug',
