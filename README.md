@@ -25,8 +25,9 @@ unsaved form data to `POST /api/site-content/preview` (editors only, nothing is 
 
 Permissions are enforced on the server (`src/access.ts` and each collection), not only hidden in the UI.
 
-The public website is a separate repo: [dchfrnldy/AuctusOfficialWebsite](https://github.com/dchfrnldy/AuctusOfficialWebsite)
-(Vite + React, edited in Figma Make). Its CMS changes are on branch `cms/figma-make-rules`.
+Repo layout: [dchfrnldy/AuctusOfficialWebsite](https://github.com/dchfrnldy/AuctusOfficialWebsite) holds both apps on separate branches.
+`main` is the public website (Vite + React, edited in Figma Make); this branch, `CMS`, is the CMS only.
+The website needs one build setting to reach the CMS: `VITE_CMS_URL=https://cms.auctus.id`.
 
 ## How content reaches the website
 
