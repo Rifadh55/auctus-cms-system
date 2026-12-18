@@ -42,6 +42,10 @@ The website reads content live from this CMS; it is never rebuilt for a content 
 
 If the CMS is down, the website still loads, but Archive and Journal show a "couldn't load" message.
 
+**For the website team:** each case study has `onHome` (true/false), set by the "Tampil di carousel Home"
+checkbox. The Home carousel should show only `cases.filter((c) => c.onHome)`, in the order given; Archive
+shows them all. Until the website does this, every published case study appears in the carousel.
+
 Drafts never reach the website. Website calls `POST /api/contact` for the contact form (`src/endpoints/contact.ts`):
 input validation, a honeypot field for bots, and a limit of 5 messages per 10 minutes per visitor IP.
 
